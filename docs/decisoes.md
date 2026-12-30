@@ -45,3 +45,9 @@ O GitHub Actions recebe para execução apenas a pasta de exemplos. Versionamos 
 **Adotada em 30/12/2026.** A v0.2.0 substitui a análise textual da decisão 008 por Kotlin PSI e leitura de XML com DTD desabilitada. Isso evita confundir comentários com chamadas e aceita variações de espaços no manifesto. A interface Converter separa a inspeção e a geração da apresentação dos resultados. O único conversor disponível é Android Compose para Kotlin Multiplatform.
 
 O compilador incorporado aumenta o tamanho do pacote. Mantemos Kotlin 2.2.21 e as dependências fixadas no Gradle. A inicialização do PSI usa uma API K1 com aviso de descontinuação, a revisar antes de atualizar Kotlin. A calculadora fica em amostras para testes locais. Mantemos a execução remota restrita ao placar.
+
+## 010 — Validar duas rodadas do placar e compilar localmente
+
+**Adotada em 30/12/2026.** A v0.2.1 complementa as decisões 008 e 009. O executor ARM do GitHub ficou sem capacidade nas duas execuções anteriores. O modelo agora também admite o simulador Intel. O fluxo escolhe uma máquina padrão macOS Intel e mantém a condição de repositório público, sem publicar artefatos.
+
+Para evitar repetir a tela no repositório, a referência remota usa o arquivo original e os testes locais verificam que a saída gerada é idêntica. O Windows executa a conversão das duas rodadas e da calculadora antes da compilação. O fluxo remoto só prepara o placar de referência. A calculadora continua local.
