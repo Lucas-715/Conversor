@@ -33,3 +33,9 @@ O resultado no simulador deve ser identificado separadamente da validação em u
 ## 007 — Usar Portify como nome único
 
 **Aceita em 30/12/2026.** Portify é o nome oficial da marca e do conversor. OneCode serviu apenas de inspiração para a ideia de reaproveitar o mesmo código em diferentes plataformas. Essa ideia aparece no slogan “Um código. Novos destinos.” Usamos somente **Portify** na apresentação, na documentação do produto e na interface.
+
+## 008 — Gerar localmente e testar o exemplo em separado
+
+**Adotada em 30/12/2026.** O primeiro Portify é uma ferramenta de terminal em Kotlin/JVM. A análise usa regras textuais para um perfil limitado de projetos Android. O modelo gera código compartilhado e um projeto iOS descrito em XcodeGen. Esse recorte permite testar a migração antes de investir em uma interface gráfica.
+
+O GitHub Actions recebe para execução apenas a pasta de exemplos. Versionamos a saída de referência para que os testes remotos não precisem executar o conversor. Um teste local compara os arquivos dessa referência com uma nova conversão. Alterações nos modelos exigem atualizar a amostra correspondente. O fluxo usa máquinas padrão apenas se o repositório for público, sem envio de artefatos ou contratação de serviços.

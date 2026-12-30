@@ -43,4 +43,33 @@ class PortifyTest {
         assertFailsWith<IllegalArgumentException> { convert(app, out) }
         assertFailsWith<IllegalArgumentException> { convert(app, app.resolve("out")) }
     }
+
+    @Test fun noExecutionOrSecrets() {
+        app.resolve("local.properties").writeText("token=exemplo")
+        app.resolve("app/build.gradle.kts").appendText("\nerror(\"Não executar\")")
+        convert(app, out)
+        assertFalse(out.resolve("local.properties").exists())
+        assertFalse(out.resolve("app/build.gradle.kts").readText().contains("Não executar"))
+    }
+
+    @Test fun differentScreenName() {
+        for (name in listOf("MainActivity.kt", "Tela.kt")) {
+            val file = source.resolve(name)
+            file.writeText(file.readText().replace("Placar()", "Contador()"))
+        }
+        convert(app, out)
+        assertContains(out.resolve("app/src/iosMain/kotlin/Bridge.kt").readText(), "Contador()")
+    }
+
+    @Test fun remoteSampleMatchesLocalOutput() {
+        convert(app, out)
+        val reference = Path("exemplos/gerado")
+        val files = out.toFile().walkTopDown().filter { it.isFile }.toList()
+        assertEquals(10, files.size)
+        for (file in files) {
+            val relative = out.relativize(file.toPath())
+            assertEquals(reference.resolve(relative).readText().replace("\r\n", "\n"),
+                file.readText().replace("\r\n", "\n"), relative.toString())
+        }
+    }
 }
