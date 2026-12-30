@@ -1,8 +1,8 @@
-# OneCode <sub>by Portify</sub>
+# Portify
 
 **Um código. Novos destinos.**
 
-O **OneCode** é o conversor de aplicativos da **Portify**. A ideia é partir do código que você já escreveu, reaproveitar telas e regras compatíveis e mostrar quais trechos precisam de adaptação para a próxima plataforma.
+O **Portify** é um conversor de aplicativos em fase de planejamento. A ideia é partir do código que você já escreveu, reaproveitar telas e regras compatíveis e mostrar quais trechos precisam de adaptação para a próxima plataforma.
 
 ## Primeiro destino · iOS
 

@@ -26,8 +26,10 @@ O resultado no simulador deve ser identificado separadamente da validação em u
 
 **Aceita em 30/12/2026.** Para associar os commits ao perfil de Lucas Almeida (`Lucas-715`) sem expor seu e-mail pessoal, usamos o endereço privado do GitHub na configuração local deste repositório. A decisão complementa a 004 e inclui a correção da autoria dos dois commits iniciais.
 
-## 006 — Apresentar o conversor como OneCode by Portify
+## 006 — Separar os nomes da marca e do produto
 
-**Aceita em 30/12/2026.** Portify é a marca que assina o projeto. OneCode é o nome do conversor e faz referência ao código de origem que queremos reaproveitar em outras plataformas. Essa distinção permite que a Portify lance outras ferramentas no futuro.
+**Substituída pela decisão 007 em 30/12/2026.** A apresentação inicial atribuía nomes diferentes à marca e ao conversor por uma interpretação incorreta da referência criativa.
 
-Usamos **OneCode by Portify** na apresentação e **OneCode** no texto e na interface. A frase de apresentação é “Um código. Novos destinos.” O repositório continua em `Lucas-715/Conversor` para preservar os links existentes.
+## 007 — Usar Portify como nome único
+
+**Aceita em 30/12/2026.** Portify é o nome oficial da marca e do conversor. OneCode serviu apenas de inspiração para a ideia de reaproveitar o mesmo código em diferentes plataformas. Essa ideia aparece no slogan “Um código. Novos destinos.” Usamos somente **Portify** na apresentação, na documentação do produto e na interface.
