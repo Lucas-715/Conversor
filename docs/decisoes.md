@@ -21,3 +21,7 @@ O resultado no simulador deve ser identificado separadamente da validação em u
 ## 004 — Manter o histórico no GitHub
 
 **Aceita em 30/12/2026.** Usaremos [Lucas-715/Conversor](https://github.com/Lucas-715/Conversor) para versionar a documentação e as atualizações do projeto. Cada mudança coerente terá um commit descritivo. Uma decisão que substituir outra deverá referenciar a anterior e explicar a mudança, preservando o histórico.
+
+## 005 — Atribuir os commits a Lucas Almeida
+
+**Aceita em 30/12/2026.** Para associar os commits ao perfil de Lucas Almeida (`Lucas-715`) sem expor seu e-mail pessoal, usamos o endereço privado do GitHub na configuração local deste repositório. A decisão complementa a 004 e inclui a correção da autoria dos dois commits iniciais.
