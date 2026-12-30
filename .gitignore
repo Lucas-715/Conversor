@@ -1,0 +1,14 @@
+.tools/
+.gradle/
+.kotlin/
+build/
+.idea/
+local.properties
+*.keystore
+*.jks
+.env*
+/saida/
+/entrada/
+.DS_Store
+xcuserdata/
+DerivedData/

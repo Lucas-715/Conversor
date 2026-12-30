@@ -1,0 +1,46 @@
+name: Placar Android e iOS
+on:
+  push:
+    branches: [main]
+    paths: ['exemplos/**', '.github/workflows/placar.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exemplo:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /exemplos/
+      - name: Instalar Gradle verificado
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://services.gradle.org/distributions/gradle-8.14.3-bin.zip -o gradle.zip
+          echo "bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531  gradle.zip" | shasum -a 256 -c -
+          unzip -q gradle.zip
+          echo "$RUNNER_TEMP/gradle-8.14.3/bin" >> "$GITHUB_PATH"
+          if [[ "$RUNNER_OS" == "Linux" ]]; then echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"; fi
+      - name: Android original e convertido
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p exemplos/placar/app/src/test/java exemplos/gerado/app/src/androidUnitTest/kotlin
+          cp exemplos/testes/RegraTest.kt exemplos/placar/app/src/test/java/
+          cp exemplos/testes/RegraTest.kt exemplos/gerado/app/src/androidUnitTest/kotlin/
+          gradle -p exemplos/placar :app:assembleDebug :app:testDebugUnitTest
+          gradle -p exemplos/gerado :app:assembleDebug :app:testDebugUnitTest
+      - name: Simulador iOS
+        if: runner.os == 'macOS'
+        run: |
+          export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+          cd "$GITHUB_WORKSPACE"
+          bash exemplos/testes/ios.sh
