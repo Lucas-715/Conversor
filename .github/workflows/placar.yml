@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 https://services.gradle.org/distributions/gradle-8.14.3-bin.zip -o gradle.zip
+          curl --proto "=https" --proto-redir "=https" -fsSL --retry 3 https://services.gradle.org/distributions/gradle-8.14.3-bin.zip -o gradle.zip
           echo "bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531  gradle.zip" | shasum -a 256 -c -
           unzip -q gradle.zip
           echo "$RUNNER_TEMP/gradle-8.14.3/bin" >> "$GITHUB_PATH"

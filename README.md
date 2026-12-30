@@ -28,13 +28,26 @@ O diretório pai da saída deve existir. O Portify recusa destinos existentes e 
 
 Para repetir a experiência, altere `pontos + 1` para `pontos + 2` em uma cópia de [Regra.kt](exemplos/placar/app/src/main/java/dev/placar/Regra.kt) no projeto Android. Converta essa cópia para uma pasta nova e compare o arquivo gerado em `commonMain/kotlin`. Dois toques no time A devem valer quatro pontos.
 
+## Diagnóstico e calculadora · v0.2.0
+
+```powershell
+.\build\install\portify\bin\portify.bat analisar amostras/calculadora --json
+.\build\install\portify\bin\portify.bat converter amostras/calculadora saida/calculadora
+```
+
+O relatório lista os arquivos candidatos e os bloqueios detectados, com linha quando disponível. O comando retorna 1 se houver bloqueio. Erros de estrutura podem interromper a leitura antes da análise de chamadas. O status `candidato` indica que o projeto passou nas verificações locais. Confira a compilação e o comportamento separadamente.
+
+A [calculadora](amostras/calculadora) é um segundo exemplo local, com quatro operações e tratamento de divisão por zero. Os testes JVM verificam a lógica e a geração. O fluxo remoto continua restrito ao placar.
+
+Para gerar o pacote com bibliotecas e lançadores, execute `.\gradlew.bat distZip`. Extraia o ZIP de `build/distributions` e execute `bin/portify.bat` com Java 21.
+
 ## Limites atuais
 
-A análise é textual. O perfil testado tem um módulo `app`, Gradle Kotlin DSL, fontes em `src/main/java` no mesmo pacote, manifesto simples como o exemplo e uma função Compose sem argumentos chamada por `setContent`. Chamadas como `android.widget.Toast` na tela compartilhada interrompem a geração.
+O analisador usa a árvore sintática do Kotlin e lê o manifesto como XML. O perfil testado tem um módulo `app`, Gradle Kotlin DSL, fontes em `src/main/java` no mesmo pacote, manifesto simples como o exemplo e uma função Compose sem argumentos chamada por `setContent`. Chamadas como `android.widget.Toast` na tela compartilhada interrompem a geração.
 
-A ferramenta não migra permissões, recursos, serviços, configurações personalizadas, módulos adicionais ou dependências arbitrárias. Pode deixar de detectar incompatibilidades ou sinalizar um termo dentro de um comentário. A Activity permanece no Android e a ponte iOS abre a tela diretamente. Revise qualquer inicialização adicional.
+A ferramenta não migra permissões, recursos, serviços, configurações personalizadas, módulos adicionais ou dependências arbitrárias. A análise sintática não resolve tipos ou símbolos externos. Pode deixar de detectar incompatibilidades ou bloquear um identificador local com nome de API Android. A Activity permanece no Android e a ponte iOS abre a tela diretamente. Revise qualquer inicialização adicional.
 
-O Portify lê arquivos sem executar o Gradle da entrada. O código Kotlin copiado continua sendo código executável. Revise os fontes antes de compilar ou abrir projetos de terceiros. Apenas o placar demonstrativo deve ser versionado em `exemplos`.
+O Portify lê arquivos sem executar o Gradle da entrada. O código Kotlin copiado continua sendo código executável. Revise os fontes antes de compilar ou abrir projetos de terceiros. A pasta `exemplos` é exclusiva do placar. Guarde projetos externos fora do repositório.
 
 ## Validação por plataforma
 

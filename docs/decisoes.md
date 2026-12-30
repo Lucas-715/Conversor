@@ -39,3 +39,9 @@ O resultado no simulador deve ser identificado separadamente da validação em u
 **Adotada em 30/12/2026.** O primeiro Portify é uma ferramenta de terminal em Kotlin/JVM. A análise usa regras textuais para um perfil limitado de projetos Android. O modelo gera código compartilhado e um projeto iOS descrito em XcodeGen. Esse recorte permite testar a migração antes de investir em uma interface gráfica.
 
 O GitHub Actions recebe para execução apenas a pasta de exemplos. Versionamos a saída de referência para que os testes remotos não precisem executar o conversor. Um teste local compara os arquivos dessa referência com uma nova conversão. Alterações nos modelos exigem atualizar a amostra correspondente. O fluxo usa máquinas padrão apenas se o repositório for público, sem envio de artefatos ou contratação de serviços.
+
+## 009 — Analisar Kotlin e XML por estrutura
+
+**Adotada em 30/12/2026.** A v0.2.0 substitui a análise textual da decisão 008 por Kotlin PSI e leitura de XML com DTD desabilitada. Isso evita confundir comentários com chamadas e aceita variações de espaços no manifesto. A interface Converter separa a inspeção e a geração da apresentação dos resultados. O único conversor disponível é Android Compose para Kotlin Multiplatform.
+
+O compilador incorporado aumenta o tamanho do pacote. Mantemos Kotlin 2.2.21 e as dependências fixadas no Gradle. A inicialização do PSI usa uma API K1 com aviso de descontinuação, a revisar antes de atualizar Kotlin. A calculadora fica em amostras para testes locais. Mantemos a execução remota restrita ao placar.

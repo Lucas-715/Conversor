@@ -72,4 +72,59 @@ class PortifyTest {
                 file.readText().replace("\r\n", "\n"), relative.toString())
         }
     }
+
+@Test fun ignoreCommentAndString() {
+        source.resolve("Tela.kt").appendText("\n// android.widget.Toast\nval info = \"android.widget.Toast\"")
+        assertEquals("Placar", analyze(app).screen)
+    }
+
+    @Test fun ignoreOldEntry() {
+        val f = source.resolve("MainActivity.kt")
+        f.writeText(f.readText().replace(
+            "setContent {", "// setContent { Antiga() }\n        setContent {"))
+        assertEquals("Placar", analyze(app).screen)
+    }
+
+    @Test fun equivalentXml() {
+        val f = app.resolve("app/src/main/AndroidManifest.xml")
+        f.writeText(f.readText().replace("<application ", "<application   "))
+        assertEquals("Placar", analyze(app).label)
+    }
+
+    @Test fun reportCollectsAllBlockers() {
+        source.resolve("Regra.kt").appendText("\nfun data() = java.util.Date()")
+        source.resolve("Tela.kt").appendText("\nfun toast() = android.widget.Toast.LENGTH_SHORT")
+        val diagnosis = report(app)
+        assertEquals("bloqueado", diagnosis.status)
+        assertEquals(setOf("Regra.kt", "Tela.kt"), diagnosis.findings.map { it.file }.toSet())
+        assertTrue(diagnosis.findings.all { (it.line ?: 0) > 0 })
+        assertTrue(diagnosis.candidates.isEmpty())
+        assertFailsWith<IllegalArgumentException> { convert(app, out) }
+        assertFalse(out.exists())
+    }
+
+    @Test fun rejectsDoctype() {
+        val manifest = app.resolve("app/src/main/AndroidManifest.xml")
+        manifest.writeText("<!DOCTYPE manifest>\n" + manifest.readText())
+        assertEquals("bloqueado", report(app).status)
+    }
+
+    @Test fun rejectExtraPermissions() {
+        val f = app.resolve("app/src/main/AndroidManifest.xml")
+        f.writeText(f.readText().replace("<application", "<uses-permission android:name=\"android.permission.CAMERA\"/><application"))
+        assertEquals("bloqueado", report(app).status)
+    }
+
+    @Test fun calculationExample() {
+        val calc = Path("amostras/calculadora")
+        convert(calc, out)
+        val expected = calc.resolve("app/src/main/java/dev/calculadora/Regra.kt").readText().replace("\r\n", "\n")
+        assertEquals(expected, out.resolve("app/src/commonMain/kotlin/Regra.kt").readText())
+        assertContains(out.resolve("app/src/iosMain/kotlin/Bridge.kt").readText(), "Calculadora()")
+        assertContains(out.resolve("iosApp/project.yml").readText(), "dev.calculadora")
+        val result = com.google.gson.JsonParser.parseString(report(calc).json()).asJsonObject
+        assertEquals("candidato", result["status"].asString)
+        assertEquals(2, result["candidates"].asJsonArray.size())
+        assertEquals("pendente", result["compilation"].asString)
+    }
 }
