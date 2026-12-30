@@ -2,7 +2,8 @@
 set -euo pipefail
 # Só o placar de referência é preparado na nuvem. A geração é verificada localmente.
 work=$(mktemp -d)
-for step in 1 2; do
+for step in "$@"; do
+  [[ "$step" == 1 || "$step" == 2 ]] || exit 2
   root="$work/round-$step"
   mkdir -p "$root"
   cp -R exemplos/{placar,gerado,testes} "$root/"
@@ -40,7 +41,7 @@ PY
       cp "$root/testes/RegraTest.kt" "$root/gerado/app/src/androidUnitTest/kotlin/"
       for project in placar gerado; do
         gradle -p "$root/$project" :app:assembleDebug :app:testDebugUnitTest
-        test -s "$root/$project/app/build/test-results/testDebugUnitTest/TEST-dev.placar.RegraTest.xml"
+        [[ -s "$root/$project/app/build/test-results/testDebugUnitTest/TEST-dev.placar.RegraTest.xml" ]]
       done ;;
     *) echo "Use Linux ou macOS" >&2; exit 1 ;;
   esac

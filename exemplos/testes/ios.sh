@@ -22,8 +22,17 @@ schemes:
     test:
       targets: [MobileTests]
 YML
-command -v xcodegen || brew install xcodegen
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
 xcodegen generate
 device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,devices in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in devices if d["name"].startswith("iPhone")))')
-xcrun simctl boot "$device" || xcrun simctl bootstatus "$device" -b
-xcodebuild test -derivedDataPath "$PWD/DerivedData" -project Mobile.xcodeproj -scheme Mobile -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO
+echo "::notice::Iniciando o simulador"
+xcrun simctl bootstatus "$device" -b
+echo "::notice::Simulador pronto. Iniciando xcodebuild."
+xcodebuild test -quiet -derivedDataPath "$PWD/DerivedData" -project Mobile.xcodeproj -scheme Mobile -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO 2>&1 | tee "$1/xcode.log" || {
+  grep -Ei 'error:|failed|exception|^e: |^\s*> |^\* What went wrong' "$1/xcode.log" | head -12 | while IFS= read -r line; do
+    echo "::error::${line:0:400}"
+    printf '%s\n' "${line:0:400}" >> "$GITHUB_STEP_SUMMARY"
+  done
+  exit 1
+}
+echo "Placar validado em $(xcodebuild -version | head -1)" >> "$GITHUB_STEP_SUMMARY"
