@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd exemplos/gerado/iosApp
+cd "$1/gerado/iosApp"
 cp ../../testes/PlacarTests.swift .
 cat >> project.yml <<'YML'
   MobileTests:
@@ -26,4 +26,4 @@ command -v xcodegen || brew install xcodegen
 xcodegen generate
 device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,devices in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in devices if d["name"].startswith("iPhone")))')
 xcrun simctl boot "$device" || xcrun simctl bootstatus "$device" -b
-xcodebuild test -project Mobile.xcodeproj -scheme Mobile -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+xcodebuild test -derivedDataPath "$PWD/DerivedData" -project Mobile.xcodeproj -scheme Mobile -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO

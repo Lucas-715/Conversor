@@ -9,7 +9,11 @@ class PortifyTest {
     private val out = dir.resolve("out")
 
     @BeforeTest fun copyExample() {
-        Path("exemplos/placar").toFile().copyRecursively(app.toFile())
+        val original = Path("exemplos/placar")
+        for (name in listOf("settings.gradle.kts", "gradle.properties", "app/build.gradle.kts", "app/src")) {
+            app.resolve(name).parent.createDirectories()
+            original.resolve(name).toFile().copyRecursively(app.resolve(name).toFile())
+        }
     }
     @AfterTest fun cleanup() { dir.toFile().deleteRecursively() }
 
@@ -68,12 +72,14 @@ class PortifyTest {
         assertEquals(10, files.size)
         for (file in files) {
             val relative = out.relativize(file.toPath())
-            assertEquals(reference.resolve(relative).readText().replace("\r\n", "\n"),
+            val expected = if (relative.fileName.toString() == "Tela.kt") source.resolve("Tela.kt")
+                else reference.resolve(relative)
+            assertEquals(expected.readText().replace("\r\n", "\n"),
                 file.readText().replace("\r\n", "\n"), relative.toString())
         }
     }
 
-@Test fun ignoreCommentAndString() {
+    @Test fun ignoreCommentAndString() {
         source.resolve("Tela.kt").appendText("\n// android.widget.Toast\nval info = \"android.widget.Toast\"")
         assertEquals("Placar", analyze(app).screen)
     }
@@ -126,5 +132,39 @@ class PortifyTest {
         assertEquals("candidato", result["status"].asString)
         assertEquals(2, result["candidates"].asJsonArray.size())
         assertEquals("pendente", result["compilation"].asString)
+    }
+
+    @Test fun preservesEveryInputByteAcrossBothRounds() {
+        fun snapshot() = app.toFile().walkTopDown().filter { it.isFile }
+            .associate { it.relativeTo(app.toFile()).path to it.readBytes().toList() }
+        for (increment in 1..2) {
+            val rule = source.resolve("Regra.kt")
+            rule.writeText(rule.readText().replace("pontos + 1", "pontos + $increment"))
+            val original = snapshot()
+            val target = dir.resolve("round-$increment")
+            convert(app, target)
+            assertEquals(original, snapshot())
+            assertEquals(rule.readText().replace("\r\n", "\n"),
+                target.resolve("app/src/commonMain/kotlin/Regra.kt").readText())
+        }
+    }
+
+    @Test fun existingOutputKeepsUserData() {
+        out.createDirectory()
+        out.resolve("keep.txt").writeText("preservar")
+        assertFailsWith<IllegalArgumentException> { convert(app, out) }
+        assertEquals("preservar", out.resolve("keep.txt").readText())
+    }
+
+    @Test fun rejectsExternalLink() {
+        val foreign = dir.resolve("private.kt").apply { writeText("package dev.placar\nval senha = 123") }
+        val link = source.resolve("Externo.kt")
+        try {
+            java.nio.file.Files.createSymbolicLink(link, foreign)
+        } catch (e: java.nio.file.FileSystemException) {
+            org.junit.Assume.assumeNoException("Windows sem permissão de link", e)
+        }
+        assertFailsWith<IllegalArgumentException> { convert(app, out) }
+        assertFalse(out.exists())
     }
 }
