@@ -1,8 +1,14 @@
-# Conversor
+# OneCode <sub>by Portify</sub>
 
-Ferramenta em fase de planejamento para migrar aplicativos entre plataformas a partir do código-fonte.
+**Um código. Novos destinos.**
 
-O primeiro experimento será converter um placar Android escrito em Kotlin e Jetpack Compose para um projeto que também rode no simulador de iPhone. O teste precisa demonstrar que uma mudança na pontuação do original aparece na nova conversão sem ajustes manuais.
+O **OneCode** é o conversor de aplicativos da **Portify**. A ideia é partir do código que você já escreveu, reaproveitar telas e regras compatíveis e mostrar quais trechos precisam de adaptação para a próxima plataforma.
+
+## Primeiro destino · iOS
+
+Estamos planejando o primeiro experimento com um placar de dois times feito para Android em Kotlin e Jetpack Compose. Queremos gerar um projeto editável que também rode no simulador de iPhone.
+
+O teste decisivo é simples. Se cada toque passar a valer dois pontos no código Android, a próxima conversão deverá levar essa mesma regra ao iOS sem ajustes manuais.
 
 ## Documentação
 

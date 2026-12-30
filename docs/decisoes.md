@@ -25,3 +25,9 @@ O resultado no simulador deve ser identificado separadamente da validação em u
 ## 005 — Atribuir os commits a Lucas Almeida
 
 **Aceita em 30/12/2026.** Para associar os commits ao perfil de Lucas Almeida (`Lucas-715`) sem expor seu e-mail pessoal, usamos o endereço privado do GitHub na configuração local deste repositório. A decisão complementa a 004 e inclui a correção da autoria dos dois commits iniciais.
+
+## 006 — Apresentar o conversor como OneCode by Portify
+
+**Aceita em 30/12/2026.** Portify é a marca que assina o projeto. OneCode é o nome do conversor e faz referência ao código de origem que queremos reaproveitar em outras plataformas. Essa distinção permite que a Portify lance outras ferramentas no futuro.
+
+Usamos **OneCode by Portify** na apresentação e **OneCode** no texto e na interface. A frase de apresentação é “Um código. Novos destinos.” O repositório continua em `Lucas-715/Conversor` para preservar os links existentes.
