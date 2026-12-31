@@ -44,6 +44,36 @@ if ! xcodebuild build-for-testing "${destino[@]}" > "$1/build.log" 2>&1; then
 fi
 registrar "Compilação concluída. Iniciando o placar diretamente pelo simctl."
 app="$PWD/DerivedData/Build/Products/Debug-iphonesimulator/Mobile.app"
+conferir_plist() {
+  python3 - "$app/Info.plist" <<'PY'
+import plistlib, sys
+with open(sys.argv[1], "rb") as file:
+    sys.exit(0 if plistlib.load(file).get("CADisableMinimumFrameDurationOnPhone") is True else 1)
+PY
+}
+if conferir_plist; then
+  registrar "Info.plist original confirmou a chave de quadros do Compose."
+else
+  registrar "Info.plist original sem a chave booleana ativa. Testando declaração explícita."
+  python3 - <<'PY'
+from pathlib import Path
+project = Path("project.yml")
+source = project.read_text()
+anchor = "    sources: [App.swift]"
+assert source.count(anchor) == 1
+project.write_text(source.replace(anchor, anchor + """
+    info:
+      path: Info.plist
+      properties:
+        CADisableMinimumFrameDurationOnPhone: true"""))
+PY
+  xcodegen generate
+  if ! xcodebuild build-for-testing "${destino[@]}" > "$1/rebuild.log" 2>&1 || ! conferir_plist; then
+    echo "::error::Não foi possível validar o Info.plist explícito."
+    exit 1
+  fi
+  registrar "Info.plist explícito verificado. Testando a variante experimental."
+fi
 if xcrun simctl install "$device" "$app" > "$1/install.log" 2>&1 &&
    xcrun simctl launch --stdout="$1/stdout.log" --stderr="$1/stderr.log" "$device" dev.placar > "$1/launch.log" 2>&1; then
   pid=$(awk '/^dev\.placar: [0-9]+$/ {print $2; exit}' "$1/launch.log")

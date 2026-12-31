@@ -69,3 +69,9 @@ O [modelo público](threat-model.md) contém somente limites e controles. O test
 ## 014 — Testar a abertura do placar separadamente no Intel
 
 **Adotada em 30/12/2026.** A falta de capacidade ARM motivou uma nova tentativa no macOS 26 Intel padrão. O limite da primeira rodada sobe para 65 minutos para incluir a compilação a frio. O Xcode compila uma vez por rodada. Antes do XCTest, o simctl instala e abre o aplicativo e o script confere o processo após 15 segundos. O diagnóstico é auxiliar e não substitui a validação dos toques. O teste de interface ainda roda se a sondagem direta falhar. A saída detalhada continua temporária conforme a decisão 013.
+
+## 015 — Conferir o Info.plist compilado
+
+**Experimento em 30/12/2026.** A [tentativa Intel](https://github.com/Lucas-715/Conversor/actions/runs/52874661316) compilou o app. A sondagem não confirmou o processo após 15 segundos e o XCTest perdeu o primeiro plano ao conferir o placar inicial. A [tentativa ARM](https://github.com/Lucas-715/Conversor/actions/runs/52874318162) falhou sem identificar a etapa no Xcode.
+
+Vamos repetir a separação da decisão 014 no ARM e conferir a [chave de duração de quadros exigida pelo Compose](https://kotlinlang.org/docs/multiplatform/whats-new-compose-170.html) no pacote compilado. Se faltar o booleano ativo, testar uma declaração explícita só na cópia temporária e identificar a variante no relatório. Sucesso dessa variante não valida o gerador original.
