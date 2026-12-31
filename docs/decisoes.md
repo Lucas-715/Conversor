@@ -55,3 +55,7 @@ Para evitar repetir a tela no repositório, a referência remota usa o arquivo o
 ## 011 — Validar o início do app no simulador
 
 **Adotada em 30/12/2026.** A execução Intel compilou o aplicativo, mas ele já estava fechado na primeira tentativa de toque. O teste deve parar na primeira falha, conferir o estado em primeiro plano e aguardar os controles antes de tocar. O fluxo usa XcodeGen pré-compilado com checksum verificado e registra diagnósticos do processo Mobile. A escolha de executor da decisão 010 passa para macOS 15 ARM padrão, mantendo o suporte Intel no modelo.
+
+## 012 — Instalar as skills por projeto
+
+**Adotada em 30/12/2026.** Para manter os demais projetos do computador independentes, instalamos as skills em `.agents/skills`. O arquivo [skills-lock.json](skills-lock.json) fixa os repositórios, revisões e pastas. O Git acompanha o catálogo e o instalador de apoio. A seleção das skills depende da tarefa, conforme o [guia](skills.md).

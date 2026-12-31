@@ -81,3 +81,5 @@ O GitHub prepara uma cópia provisória da referência em cada rodada. A tela co
 - [Estudo de viabilidade e roteiro do experimento](docs/superpowers/specs/2026-12-30-conversor-android-ios-design.md)
 - [Decisões do projeto](docs/decisoes.md)
 - [Plano do protótipo](docs/superpowers/plans/2026-12-30-portify.md)
+- [Resultados da validação 0.2.1](docs/validacao-0.2.1.md)
+- [Skills de desenvolvimento](docs/skills.md)

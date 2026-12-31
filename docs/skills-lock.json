@@ -1,0 +1,72 @@
+{
+  "mattpocock/skills": {
+    "ref": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "paths": [
+      "skills/productivity/grill-me",
+      "skills/productivity/grilling"
+    ]
+  },
+  "obra/superpowers": {
+    "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "paths": [
+      "skills/brainstorming",
+      "skills/diagnosing-superpowers",
+      "skills/dispatching-parallel-agents",
+      "skills/executing-plans",
+      "skills/finishing-a-development-branch",
+      "skills/receiving-code-review",
+      "skills/requesting-code-review",
+      "skills/subagent-driven-development",
+      "skills/systematic-debugging",
+      "skills/test-driven-development",
+      "skills/using-git-worktrees",
+      "skills/using-superpowers",
+      "skills/verification-before-completion",
+      "skills/writing-plans",
+      "skills/writing-skills"
+    ]
+  },
+  "DietrichGebert/ponytail": {
+    "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "paths": [
+      "skills/ponytail"
+    ]
+  },
+  "cloudflare/security-audit-skill": {
+    "ref": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+    "paths": [
+      "skills/security-audit"
+    ]
+  },
+  "Codeminer42/skills": {
+    "ref": "b12541d904371cadd65c863a20ceb36a30802b90",
+    "paths": [
+      "adr-setup",
+      "threat-model"
+    ]
+  },
+  "mattakins/Council": {
+    "ref": "0cb239c1bbe0e1ea876d7617c2f0c6408eeb0dac",
+    "paths": [
+      "plugins/council/skills/council"
+    ]
+  },
+  "Kc1t/alethe-orchestrate-skill": {
+    "ref": "bcc53a604edafdcbf41973e6690af889f85c919a",
+    "paths": [
+      "skills/alethe"
+    ]
+  },
+  "pbakaus/impeccable": {
+    "ref": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+    "paths": [
+      ".agents/skills/impeccable"
+    ]
+  },
+  "Nutlope/hallmark": {
+    "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "paths": [
+      "skills/hallmark"
+    ]
+  }
+}
