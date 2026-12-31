@@ -74,7 +74,7 @@ A geração local produz fontes editáveis. A compilação de aplicativos é uma
 O GitHub prepara uma cópia provisória da referência em cada rodada. A tela compartilhada é a mesma do original, sem duplicação no Git. Na segunda rodada, o script reproduz a regra de dois pontos na cópia remota. Os testes locais conferem a saída do conversor contra a referência. Para abrir um projeto completo, use o comando de conversão local.
 
 - Android usa SDK 36 e JDK 17 para compilar os dois projetos e testar a pontuação na JVM. O fluxo não interage com o emulador Android.
-- iOS usa macOS Intel no GitHub, Xcode, Gradle 8.14.3 e XcodeGen. Em `iosApp`, execute `xcodegen generate` para criar o projeto Xcode. O fluxo inclui testes de toques no simulador. Não há assinatura para distribuição ou confirmação em iPhone físico.
+- iOS usa macOS no GitHub, Xcode, Gradle 8.14.3 e XcodeGen. Em `iosApp`, execute `xcodegen generate` para criar o projeto Xcode. O fluxo inclui testes de toques no simulador. Não há assinatura para distribuição ou confirmação em iPhone físico.
 
 ## Documentação
 

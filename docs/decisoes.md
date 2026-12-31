@@ -51,3 +51,7 @@ O compilador incorporado aumenta o tamanho do pacote. Mantemos Kotlin 2.2.21 e a
 **Adotada em 30/12/2026.** A v0.2.1 complementa as decisões 008 e 009. O executor ARM do GitHub ficou sem capacidade nas duas execuções anteriores. O modelo agora também admite o simulador Intel. O fluxo escolhe uma máquina padrão macOS Intel e mantém a condição de repositório público, sem publicar artefatos.
 
 Para evitar repetir a tela no repositório, a referência remota usa o arquivo original e os testes locais verificam que a saída gerada é idêntica. O Windows executa a conversão das duas rodadas e da calculadora antes da compilação. O fluxo remoto só prepara o placar de referência. A calculadora continua local.
+
+## 011 — Validar o início do app no simulador
+
+**Adotada em 30/12/2026.** A execução Intel compilou o aplicativo, mas ele já estava fechado na primeira tentativa de toque. O teste deve parar na primeira falha, conferir o estado em primeiro plano e aguardar os controles antes de tocar. O fluxo usa XcodeGen pré-compilado com checksum verificado e registra diagnósticos do processo Mobile. A escolha de executor da decisão 010 passa para macOS 15 ARM padrão, mantendo o suporte Intel no modelo.
