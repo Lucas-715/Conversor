@@ -9,3 +9,14 @@
 ## Skills do Portify
 
 Consulte [o guia de uso](docs/skills.md) ao escolher as skills da tarefa. A instalação local pode ser conferida com `./scripts/skills.ps1`. Diferencie na comunicação o que foi consultado, aplicado e validado. Não execute automaticamente serviços externos, hooks ou agentes adicionais por estarem disponíveis.
+
+## Limites públicos do placar
+
+<!-- BEGIN GENERATED threat-model boundaries: change the JSON, then run the fix command -->
+
+| Boundary | What it separates | Paths |
+| --- | --- | --- |
+| [B1](docs/threat-model.md#trust-boundaries) | Do repositório ao executor | `.github/workflows/placar.yml` |
+| [B2](docs/threat-model.md#trust-boundaries) | Do Xcode ao relatório público | `exemplos/testes/ios.sh`, `exemplos/testes/diagnostico.sh` |
+
+<!-- END GENERATED threat-model boundaries -->

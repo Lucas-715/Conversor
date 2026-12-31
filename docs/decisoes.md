@@ -59,3 +59,9 @@ Para evitar repetir a tela no repositório, a referência remota usa o arquivo o
 ## 012 — Instalar as skills por projeto
 
 **Adotada em 30/12/2026.** Para manter os demais projetos do computador independentes, instalamos as skills em `.agents/skills`. O arquivo [skills-lock.json](skills-lock.json) fixa os repositórios, revisões e pastas. O Git acompanha o catálogo e o instalador de apoio. A seleção das skills depende da tarefa, conforme o [guia](skills.md).
+
+## 013 — Distinguir as etapas do placar no iOS e limitar o relatório público
+
+**Adotada em 30/12/2026.** Complementa a decisão 011. A ausência do texto esperado pode significar perda de primeiro plano, rótulo inacessível ou outro valor visível à automação. O teste verifica também o primeiro toque nas duas rodadas. Mantemos a tela original para comparar a mesma hierarquia de título, placar, ações dos times e reinício.
+
+O [modelo público](threat-model.md) contém somente limites e controles. O teste mantém logs brutos temporários no executor e informa a etapa e o tipo de falha por códigos conhecidos. `interrompido` indica que o primeiro plano não foi confirmado, `ausente` que não se encontrou um rótulo numérico no formato esperado, `valor` que se encontrou esse formato após o tempo de espera e `botao` que faltou o controle. Esses sinais orientam a investigação. Uma falha interna do XCTest sem código pode produzir apenas o aviso genérico.

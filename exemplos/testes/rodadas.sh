@@ -25,6 +25,7 @@ def change(relative, before, after):
 
 change("placar/app/src/main/java/dev/placar/Regra.kt", "pontos + 1", "pontos + 2")
 change("testes/PlacarTests.swift", "2 × 0", "4 × 0")
+change("testes/PlacarTests.swift", "1 × 0", "2 × 0")
 change("testes/PlacarTests.swift", "2 × 1", "4 × 2")
 change("testes/RegraTest.kt", "assertEquals(2,", "assertEquals(4,")
 change("testes/RegraTest.kt", "assertEquals(1,", "assertEquals(2,")

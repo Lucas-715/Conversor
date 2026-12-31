@@ -5,23 +5,38 @@ final class PlacarTests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60), "O placar não chegou ao primeiro plano")
-        func verificar(_ pontos: String) {
-            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", pontos)).firstMatch.waitForExistence(timeout: 30), app.debugDescription)
-            print("Placar confirmado: \(pontos)")
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60), "PORTIFY:abertura:interrompido")
+
+        let elementos = app.descendants(matching: .any)
+        func verificar(_ etapa: String, _ pontos: String) {
+            let esperado = elementos.matching(NSPredicate(format: "label == %@", pontos)).firstMatch
+            if esperado.waitForExistence(timeout: 30) { return }
+            guard app.state == .runningForeground else {
+                XCTFail("PORTIFY:\(etapa):interrompido")
+                return
+            }
+            let placar = elementos.matching(NSPredicate(format: "label MATCHES %@", "[0-9]+ × [0-9]+")).firstMatch
+            guard placar.exists else {
+                XCTFail("PORTIFY:\(etapa):ausente")
+                return
+            }
+            XCTAssertTrue(placar.label == pontos, "PORTIFY:\(etapa):valor")
         }
-        verificar("0 × 0")
-        func tocar(_ titulo: String) {
-            let botao = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", titulo)).firstMatch
-            XCTAssertTrue(botao.waitForExistence(timeout: 15), app.debugDescription)
+
+        func tocar(_ etapa: String, _ titulo: String, _ pontos: String) {
+            let botao = elementos.matching(NSPredicate(format: "label == %@", titulo)).firstMatch
+            guard botao.waitForExistence(timeout: 15) else {
+                XCTFail(app.state == .runningForeground ? "PORTIFY:\(etapa):botao" : "PORTIFY:\(etapa):interrompido")
+                return
+            }
             botao.tap()
+            verificar(etapa, pontos)
         }
-        tocar("Time A")
-        tocar("Time A")
-        verificar("2 × 0")
-        tocar("Time B")
-        verificar("2 × 1")
-        tocar("Zerar")
-        verificar("0 × 0")
+
+        verificar("inicial", "0 × 0")
+        tocar("primeiro-toque", "Time A", "1 × 0")
+        tocar("time-a", "Time A", "2 × 0")
+        tocar("time-b", "Time B", "2 × 1")
+        tocar("zerar", "Zerar", "0 × 0")
     }
 }

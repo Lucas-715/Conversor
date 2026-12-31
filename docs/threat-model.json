@@ -1,0 +1,55 @@
+{
+  "assets": [],
+  "actors": [],
+  "boundaries": [
+    {
+      "id": "B1",
+      "title": "Do repositório ao executor",
+      "paths": [
+        ".github/workflows/placar.yml"
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Do Xcode ao relatório público",
+      "paths": [
+        "exemplos/testes/ios.sh",
+        "exemplos/testes/diagnostico.sh"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "C1",
+      "title": "Seleção do exemplo",
+      "paths": [
+        ".github/workflows/placar.yml"
+      ],
+      "counters": []
+    },
+    {
+      "id": "C2",
+      "title": "Verificação dos downloads",
+      "paths": [
+        ".github/workflows/placar.yml"
+      ],
+      "counters": []
+    },
+    {
+      "id": "C3",
+      "title": "Mensagens delimitadas",
+      "paths": [
+        "exemplos/testes/ios.sh",
+        "exemplos/testes/diagnostico.sh"
+      ],
+      "counters": [],
+      "tests": [
+        {
+          "file": "scripts/testar-diagnostico.sh",
+          "title": "PORTIFY:privado:ausente"
+        }
+      ]
+    }
+  ],
+  "threats": []
+}

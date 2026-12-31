@@ -31,12 +31,13 @@ xcrun simctl spawn "$device" log stream --style compact --level debug --predicat
 logger_pid=$!
 trap 'kill "$logger_pid" 2>/dev/null || true' EXIT
 echo "::notice::Simulador pronto. Iniciando xcodebuild."
-xcodebuild test -quiet -maximum-concurrent-test-simulator-destinations 1 -derivedDataPath "$PWD/DerivedData" -project Mobile.xcodeproj -scheme Mobile -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO 2>&1 | tee "$1/xcode.log" || {
-  grep -Ei 'exception|abort|fatal|error|kotlin|crash|metal' "$1/app.log" | tail -25 | cut -c1-350 || true
-  grep -Ei 'error:|failed|exception|^e: |^\s*> |^\* What went wrong' "$1/xcode.log" | head -12 | while IFS= read -r line; do
-    echo "::error::${line:0:400}"
-    printf '%s\n' "${line:0:400}" >> "$GITHUB_STEP_SUMMARY"
-  done
+xcodebuild test -quiet -maximum-concurrent-test-simulator-destinations 1 -derivedDataPath "$PWD/DerivedData" -project Mobile.xcodeproj -scheme Mobile -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO > "$1/xcode.log" 2>&1 || {
+  resumo=$(bash ../../testes/diagnostico.sh < "$1/xcode.log")
+  if grep -Eiq 'fatal error|uncaught exception|unhandled kotlin exception' "$1/app.log"; then
+    echo "::notice::O log do Mobile também contém indicação de erro fatal ou exceção."
+  fi
+  echo "::error::$resumo"
+  echo "$resumo" >> "$GITHUB_STEP_SUMMARY"
   exit 1
 }
 echo "Placar validado em $(xcodebuild -version | head -1)" >> "$GITHUB_STEP_SUMMARY"
