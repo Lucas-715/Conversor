@@ -4,6 +4,8 @@
 
 Protótipo em Kotlin para migrar um aplicativo Android de uma tela para Kotlin Multiplatform e Compose Multiplatform. O Portify analisa o código-fonte local, mantém a Activity no Android e cria uma ponte para o iOS. O primeiro exemplo é um placar de dois times.
 
+**Resultado da versão 0.2.2.** O placar convertido passou nas duas rodadas de toques no simulador de iPhone. [Ver as sequências e os limites do teste](docs/validacao-0.2.2.md).
+
 ## Testar no Windows
 
 Use o PowerShell na raiz do repositório com JDK 21. A primeira compilação baixa o Gradle e as dependências. Depois de instalado, o conversor funciona offline.
