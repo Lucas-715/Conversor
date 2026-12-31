@@ -65,3 +65,7 @@ Para evitar repetir a tela no repositório, a referência remota usa o arquivo o
 **Adotada em 30/12/2026.** Complementa a decisão 011. A ausência do texto esperado pode significar perda de primeiro plano, rótulo inacessível ou outro valor visível à automação. O teste verifica também o primeiro toque nas duas rodadas. Mantemos a tela original para comparar a mesma hierarquia de título, placar, ações dos times e reinício.
 
 O [modelo público](threat-model.md) contém somente limites e controles. O teste mantém logs brutos temporários no executor e informa a etapa e o tipo de falha por códigos conhecidos. `interrompido` indica que o primeiro plano não foi confirmado, `ausente` que não se encontrou um rótulo numérico no formato esperado, `valor` que se encontrou esse formato após o tempo de espera e `botao` que faltou o controle. Esses sinais orientam a investigação. Uma falha interna do XCTest sem código pode produzir apenas o aviso genérico.
+
+## 014 — Testar a abertura do placar separadamente no Intel
+
+**Adotada em 30/12/2026.** A falta de capacidade ARM motivou uma nova tentativa no macOS 26 Intel padrão. O limite da primeira rodada sobe para 65 minutos para incluir a compilação a frio. O Xcode compila uma vez por rodada. Antes do XCTest, o simctl instala e abre o aplicativo e o script confere o processo após 15 segundos. O diagnóstico é auxiliar e não substitui a validação dos toques. O teste de interface ainda roda se a sondagem direta falhar. A saída detalhada continua temporária conforme a decisão 013.

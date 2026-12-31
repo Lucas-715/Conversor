@@ -30,14 +30,44 @@ xcrun simctl bootstatus "$device" -b
 xcrun simctl spawn "$device" log stream --style compact --level debug --predicate 'process == "Mobile"' > "$1/app.log" 2>&1 &
 logger_pid=$!
 trap 'kill "$logger_pid" 2>/dev/null || true' EXIT
-echo "::notice::Simulador pronto. Iniciando xcodebuild."
-xcodebuild test -quiet -maximum-concurrent-test-simulator-destinations 1 -derivedDataPath "$PWD/DerivedData" -project Mobile.xcodeproj -scheme Mobile -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO > "$1/xcode.log" 2>&1 || {
-  resumo=$(bash ../../testes/diagnostico.sh < "$1/xcode.log")
-  if grep -Eiq 'fatal error|uncaught exception|unhandled kotlin exception' "$1/app.log"; then
-    echo "::notice::O log do Mobile também contém indicação de erro fatal ou exceção."
+destino=(-derivedDataPath "$PWD/DerivedData" -project Mobile.xcodeproj -scheme Mobile
+  -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO)
+registrar() {
+  echo "::notice::$1"
+  echo "$1" >> "$GITHUB_STEP_SUMMARY"
+}
+registrar "Simulador pronto. Compilando o app e os testes."
+if ! xcodebuild build-for-testing "${destino[@]}" > "$1/build.log" 2>&1; then
+  echo "::error::Falha ao compilar o placar ou a suíte iOS."
+  bash ../../testes/diagnostico.sh < "$1/build.log" >> "$GITHUB_STEP_SUMMARY"
+  exit 1
+fi
+registrar "Compilação concluída. Iniciando o placar diretamente pelo simctl."
+app="$PWD/DerivedData/Build/Products/Debug-iphonesimulator/Mobile.app"
+if xcrun simctl install "$device" "$app" > "$1/install.log" 2>&1 &&
+   xcrun simctl launch --stdout="$1/stdout.log" --stderr="$1/stderr.log" "$device" dev.placar > "$1/launch.log" 2>&1; then
+  pid=$(awk '/^dev\.placar: [0-9]+$/ {print $2; exit}' "$1/launch.log")
+  sleep 15
+  if [[ -n "$pid" ]] && ps -p "$pid" -o comm= | grep -Eq '(^|/)Mobile$'; then
+    registrar "Processo Mobile ativo após 15 segundos. Interface ainda sem validação."
+    xcrun simctl terminate "$device" dev.placar >/dev/null 2>&1 || true
+  else
+    registrar "Não foi possível confirmar o processo Mobile após 15 segundos."
+    if [[ -s "$1/stderr.log" ]]; then
+      registrar "$(bash ../../testes/diagnostico.sh < "$1/stderr.log")"
+    fi
   fi
+else
+  registrar "Falha na instalação ou abertura direta pelo simctl."
+fi
+registrar "Iniciando XCTest sem recompilar."
+if ! xcodebuild test-without-building "${destino[@]}" > "$1/xcode.log" 2>&1; then
+  resumo=$(bash ../../testes/diagnostico.sh < "$1/xcode.log")
   echo "::error::$resumo"
   echo "$resumo" >> "$GITHUB_STEP_SUMMARY"
+  if [[ -s "$1/app.log" ]]; then
+    registrar "$(bash ../../testes/diagnostico.sh < "$1/app.log")"
+  fi
   exit 1
-}
-echo "Placar validado em $(xcodebuild -version | head -1)" >> "$GITHUB_STEP_SUMMARY"
+fi
+registrar "Placar validado pelo XCTest."
