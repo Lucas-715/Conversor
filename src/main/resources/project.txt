@@ -7,6 +7,10 @@ targets:
     type: application
     platform: iOS
     sources: [App.swift]
+    info:
+      path: Info.plist
+      properties:
+        CADisableMinimumFrameDurationOnPhone: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: @PACKAGE@

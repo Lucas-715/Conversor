@@ -2,7 +2,7 @@ plugins {
     kotlin("jvm") version "2.2.21"
     application
 }
-version = "0.2.1"
+version = "0.2.2"
 repositories { mavenCentral() }
 application { mainClass.set("PortifyKt") }
 dependencies {

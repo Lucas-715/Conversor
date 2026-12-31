@@ -75,3 +75,9 @@ O [modelo público](threat-model.md) contém somente limites e controles. O test
 **Experimento em 30/12/2026.** A [tentativa Intel](https://github.com/Lucas-715/Conversor/actions/runs/52874661316) compilou o app. A sondagem não confirmou o processo após 15 segundos e o XCTest perdeu o primeiro plano ao conferir o placar inicial. A [tentativa ARM](https://github.com/Lucas-715/Conversor/actions/runs/52874318162) falhou sem identificar a etapa no Xcode.
 
 Vamos repetir a separação da decisão 014 no ARM e conferir a [chave de duração de quadros exigida pelo Compose](https://kotlinlang.org/docs/multiplatform/whats-new-compose-170.html) no pacote compilado. Se faltar o booleano ativo, testar uma declaração explícita só na cópia temporária e identificar a variante no relatório. Sucesso dessa variante não valida o gerador original.
+
+## 016 — Declarar o Info.plist no projeto gerado pelo Portify 0.2.2
+
+**Adotada em 30/12/2026.** No [experimento 015](https://github.com/Lucas-715/Conversor/actions/runs/52880944607/job/163709238183), a configuração original não produziu o booleano ativo em nenhuma das duas rodadas. A variante com a seção `info` do XcodeGen produziu o valor correto, manteve o processo ativo após 15 segundos e passou nos dois testes de interface.
+
+O modelo e a referência agora declaram a chave diretamente no Info.plist. O teste só verifica o pacote e falha se faltar a chave. Removemos a segunda compilação corretiva para que o teste não esconda regressões. Projetos gerados com versões anteriores precisam ser regenerados em outra pasta ou atualizados manualmente.

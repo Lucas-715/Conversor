@@ -24,7 +24,8 @@ class PortifyTest {
         assertEquals(original, source.resolve("Tela.kt").readText())
         assertTrue(out.resolve("app/src/androidMain/kotlin/MainActivity.kt").exists())
         assertTrue(out.resolve("app/src/iosMain/kotlin/Bridge.kt").readText().contains("Placar()"))
-        assertTrue(out.resolve("iosApp/project.yml").exists())
+        val project = out.resolve("iosApp/project.yml").readText()
+        assertContains(project, "    info:\n      path: Info.plist\n      properties:\n        CADisableMinimumFrameDurationOnPhone: true")
         assertFalse(out.resolve("local.properties").exists())
     }
 
